@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Blessings for Sunaina</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#fff8dc,#ffeaa7);
+overflow:hidden;
+}
+
+/* PAGE */
+
+.page{
+min-height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:25px;
+}
+
+.show{
+display:flex;
+}
+
+/* BUTTON */
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff6b6b;
+color:white;
+cursor:pointer;
+margin-top:25px;
+}
+
+/* FLOATING SUNFLOWER EMOJI */
+
+.emoji{
+position:fixed;
+bottom:-40px;
+font-size:40px;
+animation:floatUp 14s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* FLOATING MANTRA */
+
+.mantra{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+color:#b8860b;
+animation:mantraUp 18s linear infinite;
+}
+
+@keyframes mantraUp{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* SUNFLOWER IMAGE */
+
+.sunflower-img{
+width:280px;
+border-radius:20px;
+margin-top:20px;
+animation:fadeIn 3s ease-in-out;
+}
+
+/* GOLDEN LIGHT EFFECT */
+
+.light-rays{
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle, rgba(255,223,0,0.8) 0%, rgba(255,223,0,0) 70%);
+border-radius:50%;
+animation:glow 4s infinite alternate;
+}
+
+@keyframes glow{
+from{opacity:0.4; transform:scale(0.9);}
+to{opacity:0.9; transform:scale(1.1);}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+.sanskrit{
+font-size:26px;
+line-height:1.7;
+}
+
+.meaning{
+margin-top:20px;
+font-size:18px;
+max-width:600px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bell">
+<source src="https://cdn.pixabay.com/download/audio/2021/09/06/audio_9b62b1c67b.mp3?filename=temple-bell-6164.mp3">
+</audio>
+
+<script>
+
+/* FLOATING SUNFLOWERS */
+
+for(let i=0;i<8;i++){
+let e=document.createElement("div")
+e.className="emoji"
+e.innerHTML="🌻"
+e.style.left=Math.random()*100+"%"
+e.style.animationDuration=(10+Math.random()*10)+"s"
+document.body.appendChild(e)
+}
+
+/* FLOATING MANTRAS */
+
+let mantras=[
+"ॐ नमः",
+"ॐ शांति",
+"ॐ शुभम्",
+"ॐ मंगलम्"
+]
+
+for(let i=0;i<6;i++){
+let m=document.createElement("div")
+m.className="mantra"
+m.innerHTML=mantras[Math.floor(Math.random()*mantras.length)]
+m.style.left=Math.random()*100+"%"
+m.style.animationDuration=(14+Math.random()*10)+"s"
+document.body.appendChild(m)
+}
+
+</script>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page show">
+
+<h1>Happy Birthday Sunaina 🌻</h1>
+
+<p>
+May your life bloom with happiness, positivity and success.
+May divine blessings guide your path and bring light
+to every step of your journey.
+</p>
+
+<button onclick="openGift()">Gift</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+<p class="sanskrit">
+
+सर्वे भवन्तु सुखिनः<br>
+सर्वे सन्तु निरामयाः<br>
+सर्वे भद्राणि पश्यन्तु<br>
+मा कश्चिद् दुःखभाग्भवेत्
+
+</p>
+
+<p class="meaning">
+
+May everyone be happy.  
+May everyone be free from illness.  
+May everyone see goodness.  
+May no one suffer.
+
+</p>
+
+<button onclick="openBlessing()">Blessings</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+<h2>Special Blessings for Sunaina 🌻</h2>
+
+<div class="light-rays"></div>
+
+<img class="sunflower-img"
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunflower_sky_backdrop.jpg/640px-Sunflower_sky_backdrop.jpg">
+
+<p>
+Like this sunflower always turning toward the sun,
+may your life always turn toward happiness,
+light, and success.
+</p>
+
+</div>
+
+<script>
+
+function openGift(){
+
+document.getElementById("bell").play()
+
+document.getElementById("page1").classList.remove("show")
+document.getElementById("page2").classList.add("show")
+
+}
+
+function openBlessing(){
+
+document.getElementById("page2").classList.remove("show")
+document.getElementById("page3").classList.add("show")
+
+}
+
+</script>
+
+</body>
+</html>
